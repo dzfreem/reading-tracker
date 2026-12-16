@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+passlib[bcrypt]
+python-multipart
+jinja2
+pytest
+httpx

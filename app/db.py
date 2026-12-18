@@ -57,3 +57,14 @@ def init_db(conn: sqlite3.Connection) -> None:
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_logs_user_date ON reading_logs(user_id, log_date)"
         )
+        conn.execute(
+            """
+            CREATE TABLE if NOT EXISTS sessions 
+                (token_hash TEXT PRIMARY KEY,
+                user_id INTEGER NOT NULL,
+                expires_at_utc TEXT NOT NULL,
+                created_at_utc TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+            )
+            """
+        )

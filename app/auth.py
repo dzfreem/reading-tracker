@@ -69,7 +69,7 @@ def get_current_user(request: Request) -> sqlite3.Row:
             (_hash_token(raw_token),),
         ).fetchone()
 
-        if row is NONE:
+        if row is None:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="INVALID or expired session",
